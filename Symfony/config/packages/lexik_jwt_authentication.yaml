@@ -1,0 +1,23 @@
+# config/packages/lexik_jwt_authentication.yaml
+#
+# Перед використанням:
+#   composer require lexik/jwt-authentication-bundle
+#   php bin/console lexik:jwt:generate-keypair
+#
+# У .env (або .env.local) мають бути:
+#   JWT_SECRET_KEY=%kernel.project_dir%/config/jwt/private.pem
+#   JWT_PUBLIC_KEY=%kernel.project_dir%/config/jwt/public.pem
+#   JWT_PASSPHRASE=твоя_парольна_фраза
+#
+# У .gitignore:
+#   /config/jwt/*.pem
+#
+# У config/routes.yaml (якщо потрібен логін):
+#   api_login_check:
+#       path: /api/login_check
+
+lexik_jwt_authentication:
+    secret_key: '%env(resolve:JWT_SECRET_KEY)%'
+    public_key: '%env(resolve:JWT_PUBLIC_KEY)%'
+    pass_phrase: '%env(JWT_PASSPHRASE)%'
+    token_ttl: 3600
